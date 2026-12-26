@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mesa de trading</title>
+<link rel="stylesheet" href="/estilo.css">
+<script>window.MESA_TOKEN = "__MESA_TOKEN__";</script>
+<script src="/graficos.js" defer></script>
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="fondo" aria-hidden="true"><span class="mancha m1"></span><span class="mancha m2"></span><span class="mancha m3"></span><span class="mancha m4"></span></div>
+<div class="app">
+  <aside class="lateral vidrio">
+    <div class="marca">
+      <div class="marca-logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-9"/><path d="M15 7h5v5"/></svg></div>
+      <div><h1>Mesa de trading</h1><p>11 skills · bolsa de EE. UU.</p></div>
+    </div>
+    <nav id="nav" aria-label="Skills"></nav>
+    <div class="lateral-pie">Datos gratis de Yahoo y SEC, con retraso y no oficiales. No es consejo de inversión. Las pantallas de las skills no envían órdenes: solo el <b>Piloto automático</b>, en la cuenta que elegiste.</div>
+  </aside>
+  <main class="principal">
+    <header class="barra vidrio">
+      <div>
+        <h2 id="titulo">Inicio</h2>
+        <div class="sub" id="subtitulo"></div>
+      </div>
+      <div class="barra-der">
+        <button class="pastilla piloto oculto" id="piloto-pill" data-ir="piloto" title="Abrir el piloto automático"></button>
+        <label class="pastilla ticker" title="Ticker activo: rellena los formularios de todas las skills">Ticker <input id="ticker" maxlength="7" spellcheck="false" autocomplete="off" placeholder="—"></label>
+        <span class="pastilla" id="reloj"><span class="luz"></span><span>NYSE…</span></span>
+        <span class="pastilla" id="modo">…</span>
+      </div>
+    </header>
+    <section class="contenido" id="contenido"></section>
+  </main>
+</div>
+<div id="avisos" aria-live="polite"></div>
+</body>
+</html>

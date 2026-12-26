@@ -1,0 +1,32 @@
+# ---- privado: nunca sale de tu equipo
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# tus reglas, tu contacto de la SEC, tu cuenta, tu saldo y tu historial
+/trader/
+/real/
+
+# respaldos de la base: llevan tu historial
+*.sql
+*.dump
+*.bak
+
+# ajustes personales de Claude Code
+.claude/settings.local.json
+
+# ---- se genera solo
+__pycache__/
+*.py[cod]
+*.tmp
+*.lock
+*.log
+.DS_Store
+Thumbs.db
+desktop.ini

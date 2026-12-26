@@ -1,0 +1,31 @@
+# Base de datos local de la mesa (PostgreSQL 16). La enciende «python instalar.py», o a mano:
+#
+#     docker compose up -d        encender        docker compose stop        apagar (no borra nada)
+#
+# Solo escucha en este equipo (127.0.0.1): nadie de tu red puede entrar.
+# La contraseña sale del archivo .env; la crea el instalador al azar y no hay ninguna por defecto.
+# No agregues «env_file: .env» aquí: metería tus claves de Alpaca dentro del contenedor.
+name: mesa-de-trading
+
+services:
+  db:
+    image: ${MESA_DB_IMAGEN:-postgres:16-alpine}
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: mesa
+      POSTGRES_DB: mesa_trading
+      POSTGRES_PASSWORD: ${MESA_DB_CLAVE:?falta en el archivo .env. Corre primero python instalar.py}
+    ports:
+      - "127.0.0.1:${MESA_DB_PUERTO:-5434}:5432"
+    volumes:
+      - datos:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mesa -d mesa_trading"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  datos:

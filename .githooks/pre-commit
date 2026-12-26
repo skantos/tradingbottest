@@ -1,0 +1,9 @@
+#!/bin/sh
+# Frena el commit si lleva claves, datos personales o archivos privados. Lo activa «python instalar.py».
+for py in python3 python py; do
+  if "$py" -c "import sys; sys.exit(sys.version_info < (3, 9))" >/dev/null 2>&1; then
+    PYTHONUTF8=1 exec "$py" app/buscar_claves.py --preparados
+  fi
+done
+echo "No encuentro Python para revisar si hay claves: commit cancelado." >&2
+exit 1
